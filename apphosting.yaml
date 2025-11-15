@@ -1,0 +1,12 @@
+# Settings to manage and configure a Firebase App Hosting backend.
+# https://firebase.google.com/docs/app-hosting/configure
+runConfig:
+  minInstances: 0
+  maxInstances: 100
+secretEnvironmentVariables:
+  - key: GOOGLE_SHEET_ID
+    secret: GOOGLE_SHEET_ID
+  - key: GOOGLE_CLIENT_EMAIL
+    secret: GOOGLE_CLIENT_EMAIL
+  - key: GOOGLE_PRIVATE_KEY
+    secret: GOOGLE_PRIVATE_KEY

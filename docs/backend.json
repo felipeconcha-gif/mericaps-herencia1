@@ -1,0 +1,410 @@
+{
+  "entities": {
+    "Patient": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Patient",
+      "type": "object",
+      "description": "Represents a patient in the system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Patient entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The patient's full name."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time when the patient was added to the system.",
+          "format": "date-time"
+        },
+        "assignedSupervisorId": {
+          "type": "string",
+          "description": "Reference to Supervisor. (Relationship: Supervisor 1:N Patient).  Indicates the supervisor assigned to this patient, if any."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "createdDate"
+      ]
+    },
+    "Supervisor": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Supervisor",
+      "type": "object",
+      "description": "Represents a supervisor in the system, who can oversee patients.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Supervisor entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The supervisor's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The supervisor's email address.",
+          "format": "email"
+        },
+        "department": {
+          "type": "string",
+          "description": "The department or area the supervisor belongs to."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time when the supervisor account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "createdDate"
+      ]
+    },
+    "PsychologicalTest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PsychologicalTest",
+      "type": "object",
+      "description": "Represents a psychological test or questionnaire.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PsychologicalTest entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the test (e.g., Anxiety Scale, Self-Esteem Inventory)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of what the test measures."
+        },
+        "isCustom": {
+          "type": "boolean",
+          "description": "Indicates whether the test is a custom-created test or a standard one."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time when the test was created.",
+          "format": "date-time"
+        },
+        "fieldIds": {
+          "type": "array",
+          "description": "References to TestFields. (Relationship: PsychologicalTest 1:N TestField)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "isCustom",
+        "createdDate"
+      ]
+    },
+    "TestField": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TestField",
+      "type": "object",
+      "description": "Represents a single field or question within a psychological test.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TestField entity."
+        },
+        "label": {
+          "type": "string",
+          "description": "The text of the question or field."
+        },
+        "fieldType": {
+          "type": "string",
+          "description": "The type of input expected (e.g., text, number, range, multiple choice)."
+        },
+        "options": {
+          "type": "string",
+          "description": "Configuration of avaliable options. JSON serialized"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "fieldType"
+      ]
+    },
+    "TestSession": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TestSession",
+      "type": "object",
+      "description": "Represents a single instance of a patient taking a specific psychological test.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TestSession entity."
+        },
+        "patientId": {
+          "type": "string",
+          "description": "Reference to Patient. (Relationship: Patient 1:N TestSession)"
+        },
+        "psychologicalTestId": {
+          "type": "string",
+          "description": "Reference to PsychologicalTest. (Relationship: PsychologicalTest 1:N TestSession)"
+        },
+        "sessionDate": {
+          "type": "string",
+          "description": "The date and time when the test session occurred.",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes or observations from the session."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Indicates whether the patient completed the test session."
+        },
+        "testFieldResults": {
+          "type": "string",
+          "description": "A JSON object storing the results of the TestFields. The key is the TestField id and the value is the result of the test."
+        }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "psychologicalTestId",
+        "sessionDate",
+        "completed"
+      ]
+    },
+    "PatientAccessCode": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PatientAccessCode",
+      "type": "object",
+      "description": "Represents a code that patients use to access the system and assigned tests.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PatientAccessCode entity."
+        },
+        "code": {
+          "type": "string",
+          "description": "The access code itself."
+        },
+        "patientId": {
+          "type": "string",
+          "description": "Reference to Patient. (Relationship: Patient 1:N PatientAccessCode)"
+        },
+        "expiryDate": {
+          "type": "string",
+          "description": "The date and time when the access code expires.",
+          "format": "date-time"
+        },
+        "maxUses": {
+          "type": "number",
+          "description": "The maximum number of times the code can be used."
+        },
+        "usedCount": {
+          "type": "number",
+          "description": "The number of times the code has been used."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time when the access code was created.",
+          "format": "date-time"
+        },
+        "psychologicalTestIds": {
+          "type": "array",
+          "description": "References to PsychologicalTests. (Relationship: PatientAccessCode 1:N PsychologicalTest).  A list of psychological tests assigned to this access code.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "patientId",
+        "createdDate"
+      ]
+    },
+    "ClinicalNote": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ClinicalNote",
+      "type": "object",
+      "description": "Represents clinical notes associated with a patient.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ClinicalNote entity."
+        },
+        "patientId": {
+          "type": "string",
+          "description": "Reference to Patient. (Relationship: Patient 1:N ClinicalNote)"
+        },
+        "noteText": {
+          "type": "string",
+          "description": "The text content of the clinical note."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time when the clinical note was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "noteText",
+        "createdDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/supervisors/{supervisorId}",
+        "definition": {
+          "entityName": "Supervisor",
+          "schema": {
+            "$ref": "#/backend/entities/Supervisor"
+          },
+          "description": "Represents a supervisor in the system. Includes denormalized supervisorId for authorization independence in subcollections.",
+          "params": [
+            {
+              "name": "supervisorId",
+              "description": "The unique identifier for the supervisor."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/supervisors/{supervisorId}/patients/{patientId}",
+        "definition": {
+          "entityName": "Patient",
+          "schema": {
+            "$ref": "#/backend/entities/Patient"
+          },
+          "description": "Represents a patient assigned to a supervisor. Includes denormalized supervisorId for authorization independence.",
+          "params": [
+            {
+              "name": "supervisorId",
+              "description": "The unique identifier for the supervisor."
+            },
+            {
+              "name": "patientId",
+              "description": "The unique identifier for the patient."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/supervisors/{supervisorId}/patients/{patientId}/testSessions/{testSessionId}",
+        "definition": {
+          "entityName": "TestSession",
+          "schema": {
+            "$ref": "#/backend/entities/TestSession"
+          },
+          "description": "Represents a test session for a patient. Includes denormalized supervisorId and patientId for authorization independence.",
+          "params": [
+            {
+              "name": "supervisorId",
+              "description": "The unique identifier for the supervisor."
+            },
+            {
+              "name": "patientId",
+              "description": "The unique identifier for the patient."
+            },
+            {
+              "name": "testSessionId",
+              "description": "The unique identifier for the test session."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/supervisors/{supervisorId}/patients/{patientId}/clinicalNotes/{clinicalNoteId}",
+        "definition": {
+          "entityName": "ClinicalNote",
+          "schema": {
+            "$ref": "#/backend/entities/ClinicalNote"
+          },
+          "description": "Represents a clinical note for a patient. Includes denormalized supervisorId and patientId for authorization independence.",
+          "params": [
+            {
+              "name": "supervisorId",
+              "description": "The unique identifier for the supervisor."
+            },
+            {
+              "name": "patientId",
+              "description": "The unique identifier for the patient."
+            },
+            {
+              "name": "clinicalNoteId",
+              "description": "The unique identifier for the clinical note."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/psychologicalTests/{psychologicalTestId}",
+        "definition": {
+          "entityName": "PsychologicalTest",
+          "schema": {
+            "$ref": "#/backend/entities/PsychologicalTest"
+          },
+          "description": "Represents a psychological test or questionnaire.",
+          "params": [
+            {
+              "name": "psychologicalTestId",
+              "description": "The unique identifier for the psychological test."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/testFields/{testFieldId}",
+        "definition": {
+          "entityName": "TestField",
+          "schema": {
+            "$ref": "#/backend/entities/TestField"
+          },
+          "description": "Represents a single field or question within a psychological test.",
+          "params": [
+            {
+              "name": "testFieldId",
+              "description": "The unique identifier for the test field."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/patientAccessCodes/{patientAccessCodeId}",
+        "definition": {
+          "entityName": "PatientAccessCode",
+          "schema": {
+            "$ref": "#/backend/entities/PatientAccessCode"
+          },
+          "description": "Represents a code that patients use to access the system. Includes patientId for authorization.",
+          "params": [
+            {
+              "name": "patientAccessCodeId",
+              "description": "The unique identifier for the patient access code."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to ensure authorization independence, clarity, and secure list operations (QAPs). It leverages denormalization and structural segregation to simplify security rules.\n\n**Authorization Independence:**\n\n*   **Patients Subcollection:** Patients are stored under the Supervisors collection (`/supervisors/{supervisorId}/patients/{patientId}`). The `supervisorId` is denormalized into the Patient documents, eliminating the need for `get()` calls to verify ownership.  Since the `Patient` is directly under the supervisor, we must make sure that it exists for safety reasons.\n\n*   **TestSessions Subcollection:** TestSessions are stored under the patient (`/supervisors/{supervisorId}/patients/{patientId}/testSessions/{testSessionId}`). They inherit and denormalize the `supervisorId` and `patientId` from their parents, enabling atomic creation and rules that do not rely on parent document reads.\n\n*   **ClinicalNotes Subcollection:** ClinicalNotes are stored under the patient (`/supervisors/{supervisorId}/patients/{patientId}/clinicalNotes/{clinicalNoteId}`). They inherit and denormalize the `supervisorId` and `patientId` from their parents, ensuring authorization independence.\n\n*   **PsychologicalTests and TestFields:** These entities are stored in root collections (`/psychologicalTests/{psychologicalTestId}` and `/testFields/{testFieldId}`).  There's no ownership involved here, so global access is enabled (which can be restricted via rules).\n\n*   **PatientAccessCodes:** Stored in a root collection (`/patientAccessCodes/{patientAccessCodeId}`), authorization is simplified by including the `patientId` within the document. The association to `psychologicalTestIds` is also directly embedded, precluding authorization dependencies.\n\n**Structural Segregation (Homogeneous Security Posture):**\n\n*   Data with different access requirements are stored in separate collections. Public test definitions are stored in `/psychologicalTests`, while patient-specific test sessions and clinical notes reside in supervisor-owned subcollections.\n\n**QAPs (Rules are not Filters):**\n\n*   Secure `list` operations are supported through structural segregation. A supervisor can securely list patients assigned to them (`/supervisors/{supervisorId}/patients`).  The structure ensures they only access patients and related data (TestSessions, ClinicalNotes) that belong to them.\n\n*   The DBAC principle is followed by leveraging roles based on document existence. An `/supervisors/{supervisorId}` document signifies the user is a supervisor, without needing custom claims."
+  }
+}
