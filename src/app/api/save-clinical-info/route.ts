@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
     await ensureHeader(sheets, SPREADSHEET_ID, SHEET_NAME, header);
 
     const rowData = [
-        info.id, // patientName is the ID
+        info.patientName,
         info.workObjectives,
         info.diagnosis,
         info.notes,
